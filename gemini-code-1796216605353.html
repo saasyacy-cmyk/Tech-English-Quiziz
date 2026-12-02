@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tech English Quest</title>
+  <style>
+    :root {
+      --navy: #102a43;
+      --blue: #1769aa;
+      --cyan: #dff4ff;
+      --yellow: #ffd166;
+      --bg: #f3f7fb;
+      --ink: #183247;
+      --muted: #607589;
+      --green: #18865b;
+      --red: #c44747;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, Arial, sans-serif;
+    }
+
+    header {
+      background: linear-gradient(120deg, #102a43, #1769aa);
+      color: white;
+      padding: 22px max(5vw, 18px) 28px;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .logo { font-weight: 900; letter-spacing: 1px; }
+    .pill {
+      background: #ffffff20;
+      border: 1px solid #ffffff55;
+      border-radius: 30px;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 28px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.02; margin: 0 0 12px; }
+    .hero p { max-width: 600px; color: #e2eff9; line-height: 1.6; margin: 0; }
+    .heroIcon {
+      font-size: clamp(60px, 10vw, 110px);
+      background: #ffffff18;
+      border-radius: 28px;
+      padding: 18px;
+    }
+
+    main { max-width: 1100px; margin: 26px auto; padding: 0 18px 50px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat, .panel, .gameCard {
+      background: white;
+      border: 1px solid #e1eaf1;
+      border-radius: 18px;
+      padding: 17px;
+      box-shadow: 0 5px 18px #16324a0a;
+    }
+
+    .stat b { display: block; font-size: 25px; color: var(--blue); }
+    .stat span { font-size: 13px; color: var(--muted); }
+
+    h2 { margin: 25px 0 13px; font-size: 22px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+    .gameCard {
+      cursor: pointer;
+      text-align: left;
+      transition: .18s;
+      border: 2px solid transparent;
+      color: inherit;
+      font: inherit;
+    }
+
+    .gameCard:hover { transform: translateY(-3px); border-color: #83c7ed; }
+    .gameCard .emoji { font-size: 35px; }
+    .gameCard h3 { margin: 8px 0 5px; }
+    .gameCard p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+    .tag {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--cyan);
+      color: #14517d;
+      border-radius: 30px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .panel { margin-top: 18px; }
+    .hidden { display: none !important; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-weight: 750;
+      cursor: pointer;
+      background: var(--blue);
+      color: white;
+    }
+
+    button.secondary { background: #e8f1f8; color: var(--navy); }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+
+    .question { font-size: 21px; font-weight: 800; line-height: 1.35; margin: 18px 0; }
+    .answers { display: grid; gap: 9px; }
+    .answer {
+      background: #f4f8fb;
+      color: var(--ink);
+      border: 1px solid #dce7ef;
+      text-align: left;
+    }
+    .answer.correct { background: #e5f7ee; border-color: #6bc49b; }
+    .answer.wrong { background: #fff0f0; border-color: #e69a9a; }
+
+    .feedback {
+      padding: 13px;
+      border-radius: 12px;
+      background: #eef6fc;
+      margin-top: 13px;
+      line-height: 1.5;
+    }
+
+    .progress {
+      height: 8px;
+      background: #e8eef3;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .bar { height: 100%; background: #22a06b; width: 0; transition: .2s; }
+
+    footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px; }
+
+    @media (max-width: 650px) {
+      .hero { align-items: flex-start; }
+      .heroIcon { font-size: 48px; padding: 12px; }
+      .grid { grid-template-columns: 1fr; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+      .stat b { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="logo">⚙ TECH ENGLISH QUEST</div>
+    <div class="pill">ESP • ENGLISH FOR ENGINEERING</div>
+  </div>
+  <div class="hero">
+    <div>
+      <h1>Learn English.<br>Think Like an Engineer.</h1>
+      <p>Practice the English you need to understand tools, follow technical instructions, read workplace information, and communicate in engineering contexts.</p>
+    </div>
+    <div class="heroIcon">🛠️</div>
+  </div>
+</header>
+
+<main>
+  <section class="stats">
+    <div class="stat"><b id="score">0</b><span>TOTAL POINTS</span></div>
+    <div class="stat"><b id="completed">0/4</b><span>MISSIONS COMPLETED</span></div>
+    <div class="stat"><b id="accuracy">—</b><span>ACCURACY</span></div>
+  </section>
+
+  <div class="row">
+    <div>
+      <h2 style="margin:0">Choose your mission</h2>
+      <div style="color:var(--muted);font-size:14px;margin-top:4px">Learn through short, practical challenges.</div>
+    </div>
+    <div class="pill" style="background:#e6f3fb;color:#14517d;border:0">LEVEL 1 · FOUNDATION</div>
+  </div>
+
+  <section class="grid" id="menu">
+    <button class="gameCard" onclick="start('tools')">
+      <div class="emoji">🔧</div>
+      <h3>1. Tool Matcher</h3>
+      <p>Identify common engineering tools and understand what they are used for.</p>
+      <span class="tag">TECHNICAL VOCABULARY</span>
+    </button>
+    <button class="gameCard" onclick="start('instructions')">
+      <div class="emoji">📋</div>
+      <h3>2. Instruction Builder</h3>
+      <p>Choose clear and grammatically correct instructions used in technical tasks.</p>
+      <span class="tag">GRAMMAR IN CONTEXT</span>
+    </button>
+    <button class="gameCard" onclick="start('safety')">
+      <div class="emoji">🦺</div>
+      <h3>3. Safety Sign Detective</h3>
+      <p>Understand common workshop signs, warnings, and safety messages.</p>
+      <span class="tag">READING & VOCABULARY</span>
+    </button>
+    <button class="gameCard" onclick="start('workplace')">
+      <div class="emoji">💬</div>
+      <h3>4. Workplace English</h3>
+      <p>Choose suitable expressions for asking questions and reporting technical problems.</p>
+      <span class="tag">COMMUNICATION</span>
+    </button>
+  </section>
+
+  <section id="game" class="panel hidden">
+    <div class="row">
+      <div>
+        <div class="pill" id="category" style="background:#e6f3fb;color:#14517d;border:0">MISSION</div>
+        <div id="counter" style="font-size:13px;color:var(--muted);margin-top:8px">Question 1 of 3</div>
+      </div>
+      <button class="secondary" onclick="back()">← All missions</button>
+    </div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="question" id="question"></div>
+    <div class="answers" id="answers"></div>
+    <div id="feedback" class="feedback hidden"></div>
+    <div class="row" style="margin-top:15px">
+      <span id="points" style="color:var(--muted);font-size:13px">+10 points for a correct answer</span>
+      <button id="next" class="hidden" onclick="nextQuestion()">Next question →</button>
+    </div>
+  </section>
+
+  <section id="result" class="panel hidden" style="text-align:center">
+    <div style="font-size:48px">🏆</div>
+    <h2 id="resultTitle">Mission complete!</h2>
+    <p id="resultText"></p>
+    <button onclick="back()">Return to missions</button>
+  </section>
+
+  <section class="panel">
+    <h2 style="margin-top:0">Why learn engineering English?</h2>
+    <p style="line-height:1.65;color:var(--muted);margin-bottom:0">General English builds essential communication skills. Engineering English adds the vocabulary, texts, instructions, and communication situations learners may encounter in workshops, laboratories, technical studies, and future workplaces. This game is a supplementary learning resource—not a replacement for the school curriculum.</p>
+  </section>
+</main>
+
+<footer>TECH ENGLISH QUEST · A supplementary ESP learning prototype</footer>
+
+<script>
+  const data = {
+    tools: {
+      name: "TOOL MATCHER",
+      items: [
+        { q: "Which tool is commonly used to tighten or loosen a nut?", o: ["Wrench", "Paintbrush", "Notebook", "Thermometer"], a: 0, e: "A wrench is used to grip and turn nuts and bolts." },
+        { q: "Which tool is used to measure a short distance accurately?", o: ["Hammer", "Ruler", "Pliers", "Saw"], a: 1, e: "A ruler measures length. In some technical tasks, a caliper provides more precise measurements." },
+        { q: "What are pliers commonly used for?", o: ["Measuring temperature", "Holding or gripping objects", "Drawing a blueprint", "Weighing materials"], a: 1, e: "Pliers are commonly used to grip, bend, or hold objects." }
+      ]
+    },
+    instructions: {
+      name: "INSTRUCTION BUILDER",
+      items: [
+        { q: "Choose the correct instruction.", o: ["Checks the cable carefully.", "Check the cable carefully.", "Checking the cable carefully.", "The check cable carefully."], a: 1, e: "Imperative instructions use the base form of the verb: Check." },
+        { q: "Complete the sentence: The technician ___ the machine every morning.", o: ["inspect", "inspects", "inspecting", "to inspect"], a: 1, e: "Use -s with a third-person singular subject in the simple present: The technician inspects." },
+        { q: "Choose the clearest sequence word: ___, switch off the power. Then, check the cable.", o: ["Finally", "First", "Because", "Although"], a: 1, e: "First introduces the initial step in a sequence." }
+      ]
+    },
+    safety: {
+      name: "SAFETY SIGN DETECTIVE",
+      items: [
+        { q: "A sign says: 'Wear safety glasses.' What should you do?", o: ["Protect your eyes with safety glasses", "Remove your shoes", "Turn off every light", "Open the workshop door"], a: 0, e: "The instruction tells workers to use eye protection." },
+        { q: "What does 'Caution: Wet Floor' communicate?", o: ["The floor needs painting", "The floor may be slippery", "The room is closed forever", "The machine is switched on"], a: 1, e: "Caution alerts people to a possible hazard. A wet floor may be slippery." },
+        { q: "What does 'Keep the area clear' mean?", o: ["Put tools everywhere", "Leave the area dark", "Do not block the area", "Make the area louder"], a: 2, e: "Keep the area clear means do not leave obstacles that block access or movement." }
+      ]
+    },
+    workplace: {
+      name: "WORKPLACE ENGLISH",
+      items: [
+        { q: "You do not understand a supervisor's instruction. What is the best response?", o: ["Could you explain that step again, please?", "I don't care.", "Do it yourself.", "That is impossible."], a: 0, e: "This is a polite and clear way to ask someone to repeat or explain an instruction." },
+        { q: "You notice that a machine is not working properly. What should you say?", o: ["The machine is operating perfectly.", "There seems to be a problem with the machine.", "I finished my lunch.", "The machine is beautiful."], a: 1, e: "This expression clearly reports a technical problem." },
+        { q: "A teammate asks for your measurement result. Choose the best answer.", o: ["It is next to the door.", "The measured length is 25 millimeters.", "I like this workshop.", "Please open the window."], a: 1, e: "This answer communicates a measurement using a technical unit." }
+      ]
+    }
+  };
+
+  let current = "", index = 0, score = 0, attempts = 0, correct = 0, completed = new Set(), locked = false;
+
+  function start(key) {
+    current = key;
+    index = 0;
+    locked = false;
+    document.getElementById("menu").classList.add("hidden");
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("game").classList.remove("hidden");
+    render();
+  }
+
+  function render() {
+    let d = data[current], item = d.items[index];
+    document.getElementById("category").textContent = d.name;
+    document.getElementById("counter").textContent = `Question ${index + 1} of ${d.items.length}`;
+    document.getElementById("bar").style.width = (index / d.items.length * 100) + "%";
+    document.getElementById("question").textContent = item.q;
+    document.getElementById("feedback").classList.add("hidden");
+    document.getElementById("next").classList.add("hidden");
+    document.getElementById("answers").innerHTML = "";
+
+    item.o.forEach((v, i) => {
+      let b = document.createElement("button");
+      b.className = "answer";
+      b.textContent = String.fromCharCode(65 + i) + ". " + v;
+      b.onclick = () => choose(i, b);
+      document.getElementById("answers").appendChild(b);
+    });
+
+    document.getElementById("points").textContent = "+10 points for a correct answer";
+  }
+
+  function choose(i, btn) {
+    if (locked) return;
+    locked = true;
+    attempts++;
+    let item = data[current].items[index], ok = i === item.a;
+
+    if (ok) {
+      score += 10;
+      correct++;
+      btn.classList.add("correct");
+    } else {
+      btn.classList.add("wrong");
+      document.querySelectorAll(".answer")[item.a].classList.add("correct");
+    }
+
+    document.querySelectorAll(".answer").forEach(b => b.disabled = true);
+    let f = document.getElementById("feedback");
+    f.classList.remove("hidden");
+    f.innerHTML = `<b>${ok ? "Correct! +10 points" : "Not quite. Let's learn from it."}</b><br>${item.e}`;
+
+    document.getElementById("next").classList.remove("hidden");
+    document.getElementById("next").textContent = index === data[current].items.length - 1 ? "Finish mission" : "Next question →";
+    updateStats();
+  }
+
+  function nextQuestion() {
+    if (index < data[current].items.length - 1) {
+      index++;
+      locked = false;
+      render();
+    } else {
+      completed.add(current);
+      document.getElementById("game").classList.add("hidden");
+      document.getElementById("result").classList.remove("hidden");
+      document.getElementById("resultTitle").textContent = "Mission completed!";
+      document.getElementById("resultText").textContent = `You completed ${data[current].name}. Keep practising to strengthen your technical English. Your total score is ${score} points.`;
+      document.getElementById("bar").style.width = "100%";
+      updateStats();
+    }
+  }
+
+  function updateStats() {
+    document.getElementById("score").textContent = score;
+    document.getElementById("completed").textContent = completed.size + "/4";
+    document.getElementById("accuracy").textContent = attempts ? Math.round(correct / attempts * 100) + "%" : "—";
+  }
+
+  function back() {
+    document.getElementById("game").classList.add("hidden");
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("menu").classList.remove("hidden");
+  }
+</script>
+</body>
+</html>
+```[cite: 1]
+
+Tinggal simpan sebagai file berakhiran `.html` (misalnya `index.html`) dan buka di browser. Kalau ingin saya buatkan **live preview** langsung di sini atau menambahkan fitur tertentu, kabari saja!
